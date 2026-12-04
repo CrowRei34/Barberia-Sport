@@ -503,3 +503,47 @@
 @media (max-width: 345px) {
   .barber-hero .payment-options { grid-template-columns: 1fr; }
 }
+
+.barber-site :is(h1,h2), .barber-site .service-copy strong {
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+}
+.barber-site .hero-bottom a, .barber-site .payment-options button,
+.barber-site .booking-submit, .barber-site .transfer-info button {
+  font: 400 1.18rem/1.1 "Bebas Neue", sans-serif;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  border-radius: 0;
+}
+.barber-site .hero-bottom a { box-shadow: none; }
+.barber-hero .payment-options {
+  display: flex;
+  flex-flow: row wrap;
+  gap: .6rem;
+}
+.barber-site .payment-options button {
+  width: auto;
+  flex: 1 1 max-content;
+  min-height: 48px;
+}
+@media (min-width: 761px) {
+  .barber-hero {
+    background: radial-gradient(ellipse 27% 45% at 14% 24%, rgba(255,158,133,.42), rgba(220,89,70,.19) 38%, rgba(171,54,42,.06) 70%, transparent),
+      url('/assets/portada-rojo-continuo.webp') left center / cover no-repeat, var(--tinta);
+    background-blend-mode: soft-light, normal;
+  }
+}
+@media (max-width: 760px) {
+  .barber-hero::before {
+    height: clamp(16rem, 89vw, 27rem);
+    background:
+      linear-gradient(to bottom, transparent 68%, var(--tinta)),
+      url('/assets/retrato-barbero-movil.webp') center 34% / cover no-repeat;
+  }
+  .barber-hero .hero-main { margin-top: -1rem; padding: 0 6vw 2rem; }
+  .barber-hero .hero-bottom a:first-child {
+    font: 400 1.2rem/1 "Bebas Neue", sans-serif;
+    letter-spacing: .05em;
+    box-shadow: none;
+  }
+}
