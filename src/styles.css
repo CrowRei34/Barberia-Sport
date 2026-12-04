@@ -1,0 +1,1397 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+/* Barbería Chicago Sport — global stylesheet.
+   Palette drawn from the brand marks in public/assets/:
+   warm black ink, antique gold, cream, soft neutrals. */
+
+:root {
+  --ink: #171310;
+  --ink-soft: #2b241c;
+  --cream: #f7f1e4;
+  --paper: #fdfaf3;
+  --gold: #b98a2e;
+  --gold-mid: #c9a25a;
+  --gold-pale: #e9dcc0;
+  --line: #e2d7c2;
+  --muted: #7c7057;
+  --danger: #a33c2f;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+h1, h2, h3, .serif { font-family: var(--serif); font-weight: 500; }
+
+.site { display: flex; flex-direction: column; min-height: 100vh; }
+.site-main { flex: 1; }
+
+.muted { color: var(--muted); }
+.mono { font-family: ui-monospace, monospace; font-size: 0.8rem; }
+
+/* ---------------------------------------------------------------- header */
+
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(23, 19, 16, 0.97);
+  color: var(--cream);
+  border-bottom: 1px solid rgba(201, 162, 90, 0.35);
+}
+
+.header-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: 32px; height: 72px;
+}
+
+.header-brand { display: flex; align-items: center; gap: 12px; }
+
+/* The simplified mark PNG has a baked-in backdrop; crop tight to its gold
+   circle with an absolutely positioned oversized image. */
+.mark-crop {
+  display: block; width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+  position: relative; flex: none;
+  box-shadow: 0 0 0 1px rgba(201, 162, 90, 0.5);
+}
+.mark-crop img {
+  position: absolute; width: 270%; height: 180%; left: -85%; top: -36%;
+  max-width: none;
+}
+.mark-crop-sm { width: 34px; height: 34px; }
+.mark-crop-lg { width: 72px; height: 72px; }
+
+.header-wordmark {
+  font-family: var(--serif);
+  font-size: 1.45rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold-mid);
+  white-space: nowrap;
+}
+
+.header-nav { display: flex; gap: 24px; flex: 1; }
+.header-nav a, .header-icon-link {
+  font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cream); opacity: 0.85; padding: 6px 2px;
+  border-bottom: 1px solid transparent; transition: opacity 0.2s, border-color 0.2s;
+}
+.header-nav a:hover, .header-nav a.active,
+.header-icon-link:hover, .header-icon-link.active {
+  opacity: 1; border-bottom-color: var(--gold-mid);
+}
+
+.header-actions { display: flex; align-items: center; gap: 20px; }
+
+.lang-toggle {
+  background: none; border: 1px solid rgba(201, 162, 90, 0.5); color: var(--gold-mid);
+  font-size: 0.72rem; letter-spacing: 0.15em; padding: 4px 10px; border-radius: 2px;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-toggle:hover { background: var(--gold-mid); color: var(--ink); }
+
+.header-cart { position: relative; }
+.cart-badge {
+  position: absolute; top: -9px; right: -16px;
+  background: var(--gold); color: var(--ink);
+  font-size: 0.68rem; font-weight: 500; line-height: 1;
+  min-width: 18px; height: 18px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.btn {
+  display: inline-block; border: none; border-radius: 2px;
+  padding: 14px 30px; font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase; text-align: center;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s, color 0.2s;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:not(:disabled):hover { transform: translateY(-1px); }
+
+.btn-gold {
+  background: linear-gradient(135deg, #d4ab5f, var(--gold));
+  color: #1d1608;
+  box-shadow: 0 6px 18px rgba(185, 138, 46, 0.35);
+}
+.btn-dark { background: var(--ink); color: var(--cream); }
+.btn-ghost {
+  background: transparent; color: var(--cream);
+  border: 1px solid rgba(247, 241, 228, 0.55);
+}
+.btn-ghost:hover { border-color: var(--gold-mid); color: var(--gold-mid); }
+.btn-ghost-dark { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn-wide { width: 100%; }
+
+.link-button {
+  background: none; border: none; color: var(--gold);
+  font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; padding: 0;
+}
+.link-button:disabled { opacity: 0.4; }
+
+/* ---------------------------------------------------------------- hero */
+
+.hero {
+  background: radial-gradient(circle at 75% 30%, #3a3021 0%, #201a13 55%, var(--ink) 100%);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 88px 24px;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+}
+
+.hero-kicker {
+  color: var(--gold-mid); font-size: 0.78rem;
+  letter-spacing: 0.35em; text-transform: uppercase; margin-bottom: 18px;
+}
+
+.hero-title { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 20px; }
+
+.hero-subtitle {
+  font-size: 1.05rem; font-weight: 300; color: rgba(247, 241, 228, 0.8);
+  max-width: 46ch; margin-bottom: 36px;
+}
+
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.hero-art img {
+  border-radius: 6px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(201, 162, 90, 0.35);
+}
+
+/* ---------------------------------------------------------------- sections */
+
+.section { max-width: 1200px; margin: 0 auto; padding: 72px 24px; }
+
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 36px; gap: 16px;
+}
+.section-head h2 { font-size: 2rem; }
+.section-head h2::after {
+  content: ''; display: block; width: 56px; height: 2px;
+  background: var(--gold-mid); margin-top: 10px;
+}
+.section-link {
+  font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); border-bottom: 1px solid var(--gold-mid);
+  padding-bottom: 2px; white-space: nowrap;
+}
+
+.section-dark {
+  max-width: none;
+  background: var(--ink); color: var(--cream);
+}
+.section-dark > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+.section-dark .section-head { margin-bottom: 36px; }
+.section-dark .product-card { background: #221c15; border-color: #3a3122; }
+.section-dark .product-card-name { color: var(--cream); }
+.section-dark .product-card-tagline { color: #a99e86; }
+.section-dark .product-card-price { color: var(--gold-mid); }
+
+/* ---------------------------------------------------------------- product cards */
+
+.product-grid { display: grid; gap: 28px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.product-card {
+  position: relative;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+/* The whole tile links to the product; the share button lives outside the link. */
+.product-card-link { display: flex; flex-direction: column; flex: 1; color: inherit; }
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(23, 19, 16, 0.14);
+}
+
+.product-card-art { position: relative; background: linear-gradient(180deg, rgba(233, 220, 192, 0.35), transparent); }
+.bottle-art { width: 100%; height: auto; display: block; }
+
+.badge {
+  position: absolute; top: 14px; left: 14px;
+  font-size: 0.62rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 2px;
+  background: var(--ink); color: var(--gold-mid);
+}
+.badge-bestseller { background: var(--gold); color: #1d1608; }
+.badge-out { background: #8a8172; color: var(--paper); top: 14px; left: auto; right: 14px; }
+.badge-inline { position: static; margin-left: 10px; }
+.badge-box { background: linear-gradient(135deg, #d4ab5f, var(--gold)); color: #1d1608; }
+.badge-decant { top: auto; left: 14px; bottom: 14px; background: rgba(23, 19, 16, 0.88); color: var(--gold-pale); }
+
+.product-card-body { padding: 20px 22px 24px; }
+.product-card-name { font-size: 1.3rem; }
+.product-card-tagline { font-size: 0.88rem; color: var(--muted); margin: 4px 0 12px; }
+.product-card-price { font-size: 1rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+.product-card-alt-price { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+.product-card-cta {
+  display: inline-block; margin-top: 8px; font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+}
+.price-from { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ---------------------------------------------------------------- brand story */
+
+.brand-story { border-top: 1px solid var(--line); }
+.brand-story-inner {
+  display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: center;
+  margin-bottom: 56px;
+}
+.brand-story-mark { border-radius: 6px; box-shadow: 0 16px 40px rgba(23, 19, 16, 0.18); }
+.brand-story h2 { font-size: 2rem; margin-bottom: 16px; }
+.brand-story p { max-width: 62ch; color: var(--ink-soft); }
+
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.value {
+  border-top: 2px solid var(--gold-mid); padding-top: 18px;
+}
+.value h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.value p { font-size: 0.92rem; color: var(--muted); }
+
+/* ---------------------------------------------------------------- generic page */
+
+.page { max-width: 1200px; margin: 0 auto; padding: 56px 24px 88px; }
+
+.page-title { font-size: 2.4rem; margin-bottom: 32px; }
+.page-title::after {
+  content: ''; display: block; width: 56px; height: 2px;
+  background: var(--gold-mid); margin-top: 12px;
+}
+
+.breadcrumb {
+  display: inline-block; font-size: 0.8rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 24px;
+}
+.breadcrumb:hover { color: var(--gold); }
+
+/* ---------------------------------------------------------------- forms */
+
+.input {
+  width: 100%; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 2px;
+  background: var(--paper); color: var(--ink);
+  font: inherit; font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus {
+  outline: none; border-color: var(--gold-mid);
+  box-shadow: 0 0 0 3px rgba(201, 162, 90, 0.18);
+}
+
+.field { margin-bottom: 18px; }
+.field > label {
+  display: block; font-size: 0.75rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ink-soft); margin-bottom: 7px;
+}
+.field-hint { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.checkbox-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 0.92rem; margin: 14px 0 22px; cursor: pointer;
+}
+.checkbox-row input { margin-top: 4px; accent-color: var(--gold); }
+
+.form-error { color: var(--danger); font-size: 0.9rem; margin: 10px 0; }
+
+.form-section-title {
+  font-size: 1.5rem; margin: 30px 0 18px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+.form-section-title:first-child { margin-top: 0; }
+
+/* ---------------------------------------------------------------- shop */
+
+.shop-controls { display: flex; gap: 16px; margin-bottom: 20px; }
+.shop-search { flex: 1; max-width: 420px; }
+.shop-sort { width: auto; }
+
+.category-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+.pill {
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink-soft);
+  padding: 8px 18px; border-radius: 999px; font-size: 0.8rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: all 0.2s;
+}
+.pill:hover { border-color: var(--gold-mid); color: var(--gold); }
+.pill-active { background: var(--ink); border-color: var(--ink); color: var(--gold-mid); }
+
+.shop-empty { padding: 48px 0; }
+
+/* ---------------------------------------------------------------- product page */
+
+.product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+
+.product-art-panel {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+  padding: 24px; position: sticky; top: 96px;
+}
+
+.product-badges { display: flex; gap: 10px; margin-bottom: 14px; }
+.product-badges .badge { position: static; }
+
+.product-name { font-size: 2.6rem; line-height: 1.1; }
+.product-tagline { font-size: 1.05rem; color: var(--muted); font-style: italic; margin: 8px 0 18px; }
+.product-price { font-size: 1.5rem; font-family: var(--serif); color: var(--gold); margin-bottom: 20px; }
+.product-desc { max-width: 56ch; color: var(--ink-soft); margin-bottom: 28px; }
+
+.bundle-contents { margin-bottom: 28px; }
+.bundle-contents h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.bundle-contents ul { list-style: none; }
+.bundle-contents li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.bundle-contents a { color: var(--gold); }
+.bundle-contents a:hover { text-decoration: underline; }
+
+.notes {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.note-col h4 {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+}
+.note-col p { font-size: 0.9rem; color: var(--ink-soft); }
+
+.size-options { display: flex; gap: 12px; flex-wrap: wrap; }
+.size-option {
+  border: 1px solid var(--line); background: var(--paper); border-radius: 4px;
+  padding: 10px 18px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 0.92rem; transition: all 0.2s; min-width: 96px;
+}
+.size-option:hover { border-color: var(--gold-mid); }
+.size-option-active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); background: #faf3e3; }
+.size-price { font-size: 0.82rem; color: var(--muted); }
+
+.purchase-panel { margin-top: 8px; }
+.purchase-row { display: flex; gap: 16px; align-items: center; margin-top: 20px; }
+
+.qty-control {
+  display: inline-flex; align-items: center; border: 1px solid var(--line);
+  border-radius: 4px; background: var(--paper); flex: none;
+}
+.qty-control button {
+  background: none; border: none; width: 38px; height: 44px;
+  font-size: 1.1rem; color: var(--ink-soft);
+}
+.qty-control button:hover { color: var(--gold); }
+.qty-control span { min-width: 32px; text-align: center; font-size: 0.98rem; }
+
+.stock-note { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
+.stock-low { color: var(--gold); }
+.stock-out { color: var(--danger); }
+
+/* ---------------------------------------------------------------- cart */
+
+.cart-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+
+.cart-line {
+  display: grid; grid-template-columns: 110px 1fr auto auto;
+  gap: 20px; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid var(--line);
+}
+.cart-line-art {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+}
+.cart-line-name { font-family: var(--serif); font-size: 1.2rem; }
+.cart-line-name:hover { color: var(--gold); }
+.cart-line-size { font-size: 0.85rem; color: var(--muted); margin: 2px 0 6px; }
+.cart-line-price { font-size: 1rem; min-width: 80px; text-align: right; }
+
+.order-summary {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+  padding: 28px; position: sticky; top: 96px;
+}
+.order-summary h2 { font-size: 1.4rem; margin-bottom: 18px; }
+
+.discount-row { display: flex; gap: 10px; margin-bottom: 8px; }
+.discount-applied { display: flex; align-items: center; gap: 12px; }
+.discount-chip {
+  background: var(--gold-pale); color: #6b5316; border: 1px dashed var(--gold-mid);
+  font-size: 0.8rem; letter-spacing: 0.12em; padding: 5px 12px; border-radius: 3px;
+}
+
+.totals { margin: 18px 0; }
+.totals > div { display: flex; justify-content: space-between; padding: 7px 0; font-size: 0.95rem; }
+.totals-discount { color: #4f6b3a; }
+.totals-total {
+  border-top: 1px solid var(--line); margin-top: 8px; padding-top: 14px !important;
+  font-size: 1.15rem !important; font-weight: 500;
+}
+.totals-total dd { font-family: var(--serif); font-size: 1.35rem; }
+
+.shipping-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; }
+
+.continue-link {
+  display: block; text-align: center; margin-top: 16px;
+  font-size: 0.85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px;
+}
+.continue-link:hover { color: var(--gold); }
+
+.summary-lines { list-style: none; margin-bottom: 12px; }
+.summary-lines li {
+  display: block;
+  padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem;
+}
+.summary-line-main { display: flex; justify-content: space-between; gap: 16px; }
+.summary-lines em { color: var(--muted); font-style: normal; font-size: 0.84rem; }
+
+/* Exact fragrance picks inside a build-your-own decant box, everywhere an
+   order line renders (cart, summaries, order history, admin detail). */
+.pick-list { list-style: none; margin: 4px 0 2px; padding: 0; }
+.pick-list li {
+  display: block; border: none; padding: 1px 0;
+  font-size: 0.82rem; color: var(--muted);
+}
+.pick-list li::before { content: '· '; color: var(--gold); }
+
+/* ---------------------------------------------------------------- checkout */
+
+.checkout-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+.checkout-form { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 32px; }
+
+.demo-notice {
+  background: #fdf3dd; border: 1px dashed var(--gold-mid); border-radius: 4px;
+  font-size: 0.88rem; padding: 12px 16px; margin: 14px 0;
+}
+.secure-note { font-size: 0.82rem; color: var(--muted); margin-top: 14px; text-align: center; }
+
+/* ---------------------------------------------------------------- confirmation */
+
+.confirmation-page { display: flex; justify-content: center; }
+.confirmation-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+  padding: 48px; max-width: 640px; width: 100%; text-align: center;
+}
+.confirmation-mark { margin: 0 auto 20px; box-shadow: 0 0 0 1px var(--gold-mid); }
+.confirmation-card h1 { font-size: 2.2rem; margin-bottom: 8px; }
+.confirmation-subtitle { color: var(--muted); margin-bottom: 20px; }
+.confirmation-number {
+  font-size: 1.1rem; margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+.confirmation-card .summary-lines { text-align: left; margin-top: 28px; }
+.confirmation-card .totals { text-align: left; }
+.confirmation-actions { display: flex; gap: 14px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+
+/* ---------------------------------------------------------------- account */
+
+.auth-form { max-width: 420px; }
+.auth-switch { display: block; margin-top: 18px; }
+
+.account-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+
+.order-cards { display: grid; gap: 20px; max-width: 720px; }
+.order-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 24px;
+}
+.order-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.order-card-head strong { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.04em; }
+.order-card-foot {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-top: 12px; font-size: 0.92rem;
+}
+
+.status-chip {
+  display: inline-block; font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--gold-pale); color: #6b5316;
+}
+.status-paid { background: #e3ecd8; color: #45631f; }
+.status-processing { background: #fdf3dd; color: #8a6a12; }
+.status-shipped { background: #dde7f0; color: #2c5478; }
+.status-delivered { background: #e3ecd8; color: #2f5426; }
+.status-cancelled { background: #f0dfdc; color: #86382c; }
+.status-pending { background: #eee8db; color: #7c7057; }
+
+/* ---------------------------------------------------------------- legal */
+
+.legal-page { max-width: 760px; }
+.legal-page p { margin-bottom: 18px; color: var(--ink-soft); }
+
+/* ---------------------------------------------------------------- footer */
+
+.footer { background: #14100c; color: #b3a88f; margin-top: auto; }
+
+.footer-inner {
+  max-width: 1200px; margin: 0 auto; padding: 64px 24px 40px;
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;
+}
+
+.footer-logo { width: 220px; mix-blend-mode: screen; }
+.footer-tagline { font-family: var(--serif); font-style: italic; color: var(--gold-mid); margin-top: 8px; }
+
+.footer-col { display: flex; flex-direction: column; gap: 10px; }
+.footer-col h4 {
+  font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold-mid); margin-bottom: 6px; font-weight: 500;
+}
+.footer-col a { font-size: 0.92rem; color: #b3a88f; }
+.footer-col a:hover { color: var(--cream); }
+
+.footer-disclaimer {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px 32px;
+  border-top: 1px solid rgba(201, 162, 90, 0.2);
+}
+.footer-disclaimer h5 {
+  font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold-mid); padding-top: 28px; margin-bottom: 10px; font-weight: 500;
+}
+.footer-disclaimer p { font-size: 0.84rem; max-width: 90ch; line-height: 1.7; }
+
+.footer-bottom {
+  text-align: center; font-size: 0.8rem; padding: 20px 24px 28px;
+  border-top: 1px solid rgba(201, 162, 90, 0.12); color: #7d735c;
+}
+
+/* ---------------------------------------------------------------- admin */
+
+.admin-shell { min-height: 100vh; background: #f2ede1; }
+
+.admin-header {
+  background: var(--ink); color: var(--cream);
+  display: flex; align-items: center; gap: 36px; padding: 0 28px; height: 64px;
+  position: sticky; top: 0; z-index: 50;
+}
+.admin-brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 1.1rem; color: var(--gold-mid); }
+
+.admin-nav { display: flex; gap: 20px; flex: 1; }
+.admin-nav a {
+  font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--cream); opacity: 0.8; padding: 6px 0; border-bottom: 1px solid transparent;
+}
+.admin-nav a.active, .admin-nav a:hover { opacity: 1; border-bottom-color: var(--gold-mid); }
+
+.admin-header-right { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; }
+
+.admin-main { max-width: 1200px; margin: 0 auto; padding: 40px 28px 80px; }
+
+.admin-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--ink); }
+.admin-login-card {
+  background: var(--paper); border-radius: 8px; padding: 44px; width: 100%; max-width: 400px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.admin-login-mark { margin: 0 auto 18px; }
+.admin-login-card h1 { text-align: center; font-size: 1.6rem; margin-bottom: 24px; }
+
+.admin-page-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  flex-wrap: wrap; margin-bottom: 24px;
+}
+.admin-page-head h1 { font-size: 1.9rem; }
+.admin-page-head .category-pills { margin-bottom: 0; }
+
+.table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.admin-table th {
+  text-align: left; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted); font-weight: 500; padding: 14px 16px; border-bottom: 1px solid var(--line);
+}
+.admin-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: #faf5e9; }
+.row-hidden td { opacity: 0.45; }
+
+.admin-order-link { color: var(--gold); font-weight: 500; }
+.admin-order-link:hover { text-decoration: underline; }
+/* Not `display: flex` on the <td> itself: that drops the cell out of the row's
+   vertical layout, so its borders stop lining up with the other cells as soon
+   as any row wraps to two lines — visible on every fragrance whose variant list
+   wraps. Kept a real table cell, spaced with margins. */
+.admin-row-actions { white-space: nowrap; }
+.admin-row-actions > * { display: inline-block; }
+.admin-row-actions > * + * { margin-left: 12px; }
+
+.admin-detail-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 20px; align-items: start; }
+.admin-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 24px;
+}
+.admin-card h2 { font-size: 1.05rem; margin: 18px 0 10px; }
+.admin-card h2:first-child { margin-top: 0; }
+.admin-card p { font-size: 0.94rem; }
+
+.admin-inline-form { display: flex; gap: 10px; margin-bottom: 8px; }
+.admin-inline-form .input { flex: 1; }
+.admin-inline-form .btn { padding: 12px 16px; white-space: nowrap; }
+
+.timeline { list-style: none; font-size: 0.85rem; }
+.timeline li { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.timeline li:last-child { border-bottom: none; }
+.timeline-time { color: var(--muted); display: block; font-size: 0.76rem; }
+.timeline-type { font-weight: 500; letter-spacing: 0.04em; }
+
+.admin-discount-form { max-width: 760px; margin-bottom: 28px; }
+/* The variant rows are the widest thing here and were clipping their own
+   labels at 760px; text fields stay in a readable measure because they sit two
+   to a row. */
+.admin-product-form { max-width: 900px; margin-bottom: 28px; }
+.admin-product-form h1 { font-size: 1.6rem; margin-bottom: 22px; }
+.admin-discount-form h2 { font-size: 1.2rem; margin-bottom: 18px; }
+.admin-discount-form .field-row { grid-template-columns: 1fr 1fr 1fr; }
+
+.admin-size-row { display: grid; grid-template-columns: 1fr 1fr 40px; gap: 10px; margin-bottom: 10px; align-items: center; }
+.admin-flags { display: flex; gap: 28px; flex-wrap: wrap; }
+.admin-flags .checkbox-row { margin: 8px 0; }
+.admin-bundle-picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 24px; }
+.admin-bundle-picker .checkbox-row { margin: 4px 0; }
+.admin-form-actions { display: flex; gap: 14px; margin-top: 24px; }
+
+/* ---------------------------------------------------------------- responsive */
+
+@media (max-width: 1000px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .hero-inner { grid-template-columns: 1fr; padding: 64px 24px; }
+  .hero-art { display: none; }
+  .product-layout { grid-template-columns: 1fr; gap: 32px; }
+  .product-art-panel { position: static; }
+  .cart-layout, .checkout-layout { grid-template-columns: 1fr; }
+  .order-summary { position: static; }
+  .brand-story-inner { grid-template-columns: 1fr; }
+  .brand-story-mark { max-width: 320px; }
+  .values { grid-template-columns: 1fr; gap: 20px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .admin-detail-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .header-inner { gap: 14px; padding: 0 16px; flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; }
+  .header-nav { order: 3; width: 100%; justify-content: center; gap: 18px; }
+  .header-actions { margin-left: auto; }
+  .header-wordmark { font-size: 1.1rem; }
+  .section { padding: 48px 16px; }
+  .page { padding: 40px 16px 64px; }
+  .hero-title { font-size: 2.2rem; }
+  .cart-line { grid-template-columns: 80px 1fr; }
+  .cart-line .qty-control { grid-column: 2; justify-self: start; }
+  .cart-line-price { grid-column: 2; text-align: left; }
+  .field-row, .admin-discount-form .field-row { grid-template-columns: 1fr; }
+  .checkout-form { padding: 20px; }
+  .confirmation-card { padding: 28px 20px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  .admin-header { flex-wrap: wrap; height: auto; padding: 12px 16px; gap: 12px; }
+  .admin-main { padding: 24px 16px 60px; }
+}
+
+/* ============================================================================
+   QA hardening pass: validation, skeletons, pagination, modal, admin forms
+   ========================================================================== */
+
+/* ---- Field-level validation ---- */
+.field-error {
+  color: var(--danger); font-size: 0.82rem; margin-top: 6px; font-weight: 400;
+}
+.field-invalid .input,
+.input-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(163, 60, 47, 0.14);
+}
+.field-invalid label { color: var(--danger); }
+.form-notice {
+  background: #eef3e6; border: 1px solid #b9cfa0; color: #40602a;
+  border-radius: 4px; padding: 12px 16px; font-size: 0.9rem; margin: 14px 0;
+}
+.forgot-link { display: inline-block; margin: -4px 0 16px; font-size: 0.85rem; }
+.auth-intro { margin-bottom: 20px; }
+
+/* ---- Product loading skeleton ---- */
+.skeleton-block,
+.skeleton-line {
+  background: linear-gradient(100deg, #ece4d4 30%, #f6efe1 50%, #ece4d4 70%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.3s ease-in-out infinite;
+  border-radius: 4px;
+}
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.product-art-panel.skeleton-block { min-height: 380px; }
+.skeleton-line { height: 16px; margin-bottom: 14px; }
+.skeleton-title { height: 40px; width: 70%; margin-bottom: 20px; }
+.skeleton-w30 { width: 30%; }
+.skeleton-w60 { width: 60%; }
+.skeleton-w80 { width: 80%; }
+.skeleton-btn { height: 48px; width: 60%; margin-top: 28px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block, .skeleton-line { animation: none; }
+}
+
+/* ---- Quantity max notice ---- */
+.qty-max-note {
+  font-size: 0.82rem; color: var(--gold); margin-top: 10px;
+}
+.qty-control button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ---- Buttons: danger + small ---- */
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #8c3125; }
+.btn-sm { padding: 9px 18px; font-size: 0.72rem; }
+.link-danger { color: var(--danger); }
+
+/* ---- Confirmation modal ---- */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(20, 15, 10, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 200;
+  animation: fade-in 0.15s ease;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--paper); border-radius: 8px; padding: 32px;
+  max-width: 460px; width: 100%; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+.modal-title { font-size: 1.5rem; margin-bottom: 12px; }
+.modal-body { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.6; }
+.modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
+/* ---- Admin pagination ---- */
+.admin-pagination {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 20px; gap: 16px; flex-wrap: wrap;
+}
+.pagination-meta { display: flex; align-items: center; gap: 20px; font-size: 0.85rem; }
+.per-page { display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--muted); }
+.per-page .input { width: auto; padding: 6px 10px; }
+/* The shorthand above outranks select.input's padding-right, which is what
+   reserves room for the drawn arrow — without this the arrow sits on the digits. */
+.per-page select.input { padding-right: 28px; }
+.pagination-controls { display: flex; align-items: center; gap: 16px; }
+.page-indicator { font-size: 0.85rem; color: var(--ink-soft); min-width: 90px; text-align: center; }
+
+/* ---- Admin feedback banner ---- */
+.admin-feedback {
+  border-radius: 4px; padding: 12px 16px; font-size: 0.88rem; margin-bottom: 18px;
+  border: 1px solid transparent;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  animation: feedback-in 0.18s ease-out;
+}
+.admin-feedback-actions { display: flex; align-items: center; gap: 14px; flex: none; }
+.admin-undo { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: inherit; }
+.admin-feedback-close {
+  font: inherit; font-size: 1.1rem; line-height: 1; color: inherit; opacity: 0.5;
+  background: none; border: none; cursor: pointer; padding: 0 2px;
+}
+.admin-feedback-close:hover { opacity: 1; }
+@keyframes feedback-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .admin-feedback { animation: none; } }
+.admin-feedback-success { background: #e3ecd8; border-color: #b9cfa0; color: #40602a; }
+.admin-feedback-info { background: #eef1f5; border-color: #cdd7e2; color: #3a536e; }
+.admin-feedback-error { background: #f4e0dc; border-color: #dcae; color: #86382c; border-color: #e0b3aa; }
+
+/* ---- Admin product form: fieldsets, price, colours, notes ---- */
+.admin-fieldset {
+  border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; margin: 22px 0;
+}
+.admin-fieldset legend {
+  font-family: var(--serif); font-size: 1.15rem; padding: 0 10px; color: var(--ink);
+}
+.price-input { position: relative; display: flex; align-items: center; }
+.price-input .price-prefix {
+  position: absolute; left: 12px; color: var(--muted); font-size: 0.95rem; pointer-events: none;
+}
+.price-input .input { padding-left: 26px; }
+
+.art-editor { display: grid; grid-template-columns: 1fr 240px; gap: 24px; align-items: start; }
+.art-swatches { display: flex; flex-direction: column; gap: 12px; }
+.color-field { margin-bottom: 0; }
+.color-input { display: flex; gap: 10px; align-items: center; }
+.color-input input[type="color"] {
+  width: 46px; height: 42px; padding: 2px; border: 1px solid var(--line);
+  border-radius: 4px; background: var(--paper); cursor: pointer; flex: none;
+}
+.art-preview {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px; text-align: center;
+}
+.art-preview-label {
+  display: block; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px;
+}
+
+@media (max-width: 760px) {
+  .art-editor { grid-template-columns: 1fr; }
+  .admin-pagination { flex-direction: column; align-items: stretch; }
+  .pagination-controls { justify-content: space-between; }
+}
+
+/* ============================================================================
+   TODO batch: product photos, skeletons, toast, checkout account/country,
+   verification, quick-checkout button
+   ========================================================================== */
+
+/* ---- Product photo (falls back to SVG) ---- */
+.product-photo {
+  width: 100%; aspect-ratio: 340 / 300; object-fit: cover; display: block;
+  background: linear-gradient(180deg, rgba(233, 220, 192, 0.35), transparent);
+}
+.product-art-panel .product-photo { aspect-ratio: 1 / 1; border-radius: 4px; }
+.cart-line-art .product-photo { aspect-ratio: 1 / 1; }
+
+/* ---- Skeleton product card ---- */
+.product-card-skeleton { pointer-events: none; }
+.skeleton-art { width: 100%; aspect-ratio: 340 / 300; border-radius: 0; }
+.product-card-skeleton .product-card-body { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---- Quick checkout button on product page ---- */
+.product-checkout-btn { margin-top: 12px; }
+
+/* ---- Floating toast (cart undo) ---- */
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  z-index: 300; display: flex; align-items: center; gap: 16px;
+  background: var(--ink); color: var(--cream);
+  padding: 14px 18px; border-radius: 6px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(201, 162, 90, 0.35);
+  max-width: calc(100vw - 32px);
+  animation: toast-in 0.25s ease;
+}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.toast-message { font-size: 0.92rem; }
+.toast-action {
+  background: none; border: none; color: var(--gold-mid);
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+  border-bottom: 1px solid var(--gold-mid); padding-bottom: 2px;
+}
+.toast-action:hover { color: var(--cream); border-color: var(--cream); }
+.toast-close { background: none; border: none; color: #9c917b; font-size: 1.2rem; line-height: 1; padding: 0 2px; }
+.toast-close:hover { color: var(--cream); }
+
+/* ---- Checkout account section ---- */
+.checkout-account {
+  background: #faf3e3; border: 1px solid var(--gold-pale); border-radius: 4px;
+  padding: 14px 16px; margin-bottom: 24px; font-size: 0.92rem;
+}
+.checkout-account p { margin: 0; }
+.checkout-account-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%; background: #4f6b3a; color: #fff;
+  font-size: 0.72rem; margin-right: 8px; vertical-align: middle;
+}
+.checkout-account-hint { display: block; color: var(--muted); font-size: 0.84rem; margin-top: 4px; }
+
+/* ---- select styled like inputs (country dropdown) already uses .input ---- */
+select.input { appearance: none; background-image:
+  linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+  linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px;
+}
+
+/* ---- Verification pending / notice reuse .form-notice ---- */
+
+/* ============================================================================
+   TODO batch 2: admin product filters, image upload, admin lang toggle
+   ========================================================================== */
+
+/* ---- Admin product filters row ---- */
+.admin-filters {
+  display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center;
+}
+.admin-filter-search { flex: 1; min-width: 220px; max-width: 420px; }
+.admin-filters select.input { width: auto; min-width: 150px; }
+
+/* ---- Admin image upload control ---- */
+.image-controls { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.image-upload-btn { cursor: pointer; display: inline-flex; align-items: center; }
+.image-controls .field { width: 100%; margin-bottom: 0; }
+
+/* Danger link (delete) already defined in an earlier batch; ensure admin lang
+   toggle in the dark header reuses the storefront .lang-toggle look. */
+.admin-header .lang-toggle { margin-right: 4px; }
+
+/* ---- Share button (product cards, detail page, admin rows) ---- */
+.copy-link-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: none; border: 1px solid var(--line); color: var(--ink-soft);
+  border-radius: 999px; cursor: pointer;
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+}
+.copy-link-btn:hover { color: var(--gold); border-color: var(--gold-mid); }
+.copy-link-btn.is-copied { color: #4f6b3a; border-color: #b9cfa0; }
+/* On dark sections (e.g. Curated collections) the share icon needs a lighter,
+   gold-toned treatment for contrast. */
+.section-dark .copy-link-btn { color: var(--gold-mid); border-color: rgba(201, 162, 90, 0.35); }
+.section-dark .copy-link-btn:hover { color: var(--cream); border-color: var(--gold-mid); }
+
+/* icon-only (storefront cards) */
+.copy-link-btn-icon {
+  width: 34px; height: 34px; justify-content: center; padding: 0; flex: none;
+}
+
+/* icon + label pill (product detail page) */
+.copy-link-btn-full {
+  padding: 8px 16px; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* On a product card the share button is pinned to the price row's right edge;
+   the price reserves room for it so long prices never run underneath. */
+.product-card-copy-link { position: absolute; right: 20px; bottom: 20px; z-index: 1; }
+.product-card .product-card-price { padding-right: 46px; }
+
+/* Detail page: name + share on one line. */
+.product-name-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.product-name-row .product-name { flex: 1; }
+.product-copy-link { flex: none; margin-top: 6px; }
+
+/* Admin row: share reuses the plain link-button look, but stays green when copied. */
+.copy-link-text.is-copied { color: #4f6b3a; }
+
+/* ============================================================================
+   Hero featured collection, account tabs/profile/security, 2FA, admin settings
+   ========================================================================== */
+
+/* ---- Hero single featured product showcase ---- */
+.hero-feature {
+  display: block; text-align: center;
+  background: rgba(20, 15, 10, 0.55); border: 1px solid rgba(201, 162, 90, 0.35);
+  border-radius: 10px; padding: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.hero-feature:hover { transform: translateY(-4px); box-shadow: 0 36px 92px rgba(0, 0, 0, 0.6); border-color: var(--gold-mid); }
+.hero-feature-label {
+  display: block; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold-mid); margin-bottom: 16px;
+}
+.hero-feature-media {
+  position: relative; display: block; border-radius: 8px; overflow: hidden;
+  background: rgba(233, 220, 192, 0.06);
+}
+.hero-feature-media .bottle-art,
+.hero-feature-media .product-photo { width: 100%; height: auto; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.hero-feature-media .badge { position: absolute; top: 12px; left: 12px; }
+.hero-feature-body { display: block; margin-top: 18px; }
+.hero-feature-name { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1.1; color: var(--cream); }
+.hero-feature-tagline { display: block; font-style: italic; color: #b6a988; margin: 6px 0 10px; }
+.hero-feature-price { display: block; color: var(--gold-mid); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 18px; }
+.hero-feature-cta { display: inline-block; }
+.hero-feature-skeleton { pointer-events: none; }
+.hero-feature-skeleton .skeleton-block { display: block; aspect-ratio: 4 / 3; border-radius: 8px; }
+
+/* ---- Account tabs + panels ---- */
+.account-tabs { margin-bottom: 28px; }
+.account-panel { max-width: 640px; }
+.form-subsection {
+  font-size: 1.1rem; margin: 22px 0 12px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--line); font-family: var(--serif); font-weight: 500;
+}
+.input:disabled { background: #f0e9db; color: var(--muted); cursor: not-allowed; }
+
+/* ---- 2FA section ---- */
+.twofa-section { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+.twofa-status { margin: 10px 0 16px; }
+.twofa-confirm { margin-top: 14px; max-width: 360px; }
+
+/* ---- Admin settings ---- */
+.admin-settings-card { max-width: 560px; margin-bottom: 22px; }
+.admin-settings-card h2 { font-size: 1.2rem; margin-bottom: 16px; }
+
+/* ---------------------------------------------------------------- box builder */
+/* Class names avoid adblock-sensitive words (no promo-/banner-/ad-/share-). */
+
+.box-page { max-width: 1100px; }
+.box-intro {
+  display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: start;
+  margin-bottom: 48px;
+}
+.box-intro-art {
+  background: linear-gradient(180deg, rgba(233, 220, 192, 0.35), transparent);
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+}
+.box-intro-art .product-photo { width: 100%; height: auto; display: block; }
+.box-price { display: flex; align-items: baseline; gap: 14px; margin: 18px 0; }
+.box-price-amount {
+  font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--ink);
+}
+.box-price-caption {
+  font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+}
+.box-rules { margin-top: 14px; font-size: 0.92rem; color: var(--muted); }
+
+.box-selection { margin-bottom: 48px; }
+.box-progress { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.box-slots { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+.box-slot {
+  width: 132px; min-height: 150px; border-radius: 8px; padding: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  text-align: center; font-family: var(--sans);
+}
+.box-slot-empty {
+  border: 1.5px dashed var(--gold-pale); color: var(--muted);
+  background: rgba(233, 220, 192, 0.18);
+}
+.box-slot-number {
+  font-family: var(--serif); font-size: 1.6rem; color: var(--gold-mid);
+}
+.box-slot-filled {
+  border: 1px solid var(--gold); background: #faf3e3; cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.box-slot-filled:hover, .box-slot-filled:focus-visible { border-color: var(--danger); transform: translateY(-2px); }
+.box-slot-art { width: 72px; display: block; }
+.box-slot-art .bottle-art, .box-slot-art .product-photo {
+  width: 72px; height: 54px; object-fit: cover; display: block; border-radius: 4px;
+}
+.box-slot-name { font-size: 0.82rem; font-weight: 500; color: var(--ink); line-height: 1.25; }
+.box-slot-meta { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.box-actions { max-width: 480px; display: flex; flex-direction: column; gap: 10px; }
+.box-remaining { font-size: 0.9rem; }
+.box-add-btn { margin-top: 4px; }
+
+.box-picker .section-head { align-items: center; gap: 18px; }
+.box-search { max-width: 320px; }
+.box-choices {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+}
+.box-choice {
+  display: flex; gap: 14px; align-items: center; text-align: left;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+  padding: 12px; cursor: pointer; font-family: var(--sans);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.box-choice:hover:not(:disabled), .box-choice:focus-visible {
+  border-color: var(--gold-mid); box-shadow: 0 10px 26px rgba(23, 19, 16, 0.12); transform: translateY(-2px);
+}
+.box-choice:disabled { opacity: 0.45; cursor: not-allowed; }
+.box-choice-picked { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); background: #faf3e3; }
+.box-choice-art { width: 84px; flex: none; }
+.box-choice-art .bottle-art, .box-choice-art .product-photo {
+  width: 84px; height: 64px; object-fit: cover; display: block; border-radius: 4px;
+}
+.box-choice-body { display: block; min-width: 0; }
+.box-choice-name { display: block; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+.box-choice-tagline {
+  display: block; font-size: 0.78rem; color: var(--muted); margin: 2px 0 6px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.box-choice-meta { display: block; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+
+/* ---------------------------------------------------------------- shop extras */
+
+.shop-family { max-width: 220px; }
+.shop-more { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 36px; }
+
+/* ---------------------------------------------------------------- admin variants */
+
+.admin-variant-row {
+  display: grid;
+  /* 130px clipped "Frasco completo" to "Frasco comp" in Spanish — the type is
+     the first thing read in the row, so it gets the room to say itself. One
+     size column, not two: a decant is a volume, a bottle is a label, and each
+     row asks for whichever one its format actually has. */
+  grid-template-columns: 168px 1fr 132px 86px auto 32px;
+  gap: 10px; margin-bottom: 10px; align-items: center;
+}
+.admin-variant-active { white-space: nowrap; }
+.admin-variant-cell { font-size: 0.85rem; max-width: 220px; }
+/* Counts on one line, the price range under it in a lighter tone: the eye
+   lands on "3 frascos" first and reads the money only if it needs to. */
+.format-counts { display: block; color: var(--ink); }
+.format-range { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+.format-hidden {
+  display: inline-block; margin-top: 4px;
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--danger); opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .box-intro { grid-template-columns: 1fr; gap: 24px; }
+  .box-intro-art { max-width: 380px; }
+  .admin-variant-row { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .box-slots { gap: 10px; }
+  .box-slot { width: calc(50% - 5px); }
+  .box-choices { grid-template-columns: 1fr; }
+  .box-picker .section-head { flex-direction: column; align-items: stretch; }
+  .box-search { max-width: none; }
+  .shop-controls { flex-wrap: wrap; }
+  .shop-family { max-width: none; }
+  .admin-variant-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* ============================================================================
+   Gifts & Decant Promos
+   ========================================================================== */
+
+.gift-decant-notice {
+  background: linear-gradient(135deg, rgba(201, 162, 90, 0.1), rgba(185, 138, 46, 0.05));
+  border: 1px solid rgba(201, 162, 90, 0.3);
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+
+.cart-line-gift {
+  background: rgba(247, 241, 228, 0.5); /* subtle muted tone */
+  opacity: 0.95;
+  border-left: 2px solid var(--gold-pale);
+  padding-left: 14px;
+}
+
+.cart-line-gift .cart-line-name {
+  color: var(--muted);
+}
+
+.cart-line-gift-note {
+  font-size: 0.82rem;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.gift-badge {
+  background: var(--gold-pale);
+  color: #6b5316;
+}
+
+/* ---- Free-decant offer: the admin switch ----
+   The "Free decants" column is the control, not just a readout: state and
+   action share one cell so the merchant never has to guess which row action
+   applies to which number. Three states, legible without reading the label:
+   filled gold = the offer ships, outline = off, dashed grey = this perfume has
+   no decant format yet, so there is nothing to give away. */
+.admin-gift-cell { text-align: center; white-space: nowrap; }
+.gift-switch {
+  font: inherit; font-size: 0.78rem; letter-spacing: 0.06em;
+  padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap; transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.gift-switch-on {
+  background: var(--gold-pale); border: 1px solid var(--gold-mid); color: var(--ink-soft);
+}
+.gift-switch-on:hover { background: var(--gold-mid); border-color: var(--gold); }
+.gift-switch-off {
+  background: transparent; border: 1px solid var(--line); color: var(--muted);
+}
+.gift-switch-off:hover { border-color: var(--gold-mid); color: var(--ink-soft); }
+.gift-switch-nodecant {
+  background: transparent; border: 1px dashed var(--line); color: var(--muted);
+}
+.gift-switch-nodecant:hover { border-color: var(--gold-mid); color: var(--gold); }
+.gift-qty-field { display: flex; align-items: center; gap: 14px; }
+.gift-qty-field .input { max-width: 110px; }
+.gift-state-on { color: var(--gold); font-size: 0.9rem; }
+
+/* ---- Catalog list: what the merchant scans ----
+   Category, price tier and slug used to be columns of their own. They are
+   attributes of a product, not things anyone reads down a column, so they sit
+   under the name as one quiet line — the same information, four columns of
+   breathing room reclaimed for the name itself. The thumbnail is there because
+   a merchant recognises their own catalog by sight long before they read it. */
+.admin-name-cell { display: flex; align-items: center; gap: 12px; }
+.admin-thumb {
+  flex: none; width: 42px; height: 42px; border-radius: 4px; overflow: hidden;
+  background: var(--gold-pale); border: 1px solid var(--line);
+}
+.admin-thumb .product-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.admin-name-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.admin-name-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.admin-name-meta { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.02em; }
+
+/* `.admin-table th` sets text-align: left and outranks a lone class, so the
+   header has to be named with the same weight or it drifts off its column. */
+.admin-col-num, .admin-table th.admin-col-num { text-align: right; font-variant-numeric: tabular-nums; }
+.admin-col-mid, .admin-table th.admin-col-mid { text-align: center; white-space: nowrap; }
+.stock-zero { color: var(--muted); }
+
+/* The status column is the switch, exactly as the gift column is: reading the
+   state and changing it are the same gesture, in the same place. */
+.visibility-switch {
+  font: inherit; font-size: 0.78rem; letter-spacing: 0.06em;
+  padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+/* Deliberately quieter than the gift switch beside it: filled gold is reserved
+   for the offer that actually ships something, so two pills in a row cannot
+   read as equally loud. */
+.visibility-switch-on { background: transparent; border: 1px solid var(--gold-mid); color: var(--ink-soft); }
+.visibility-switch-on:hover { background: var(--gold-pale); border-color: var(--gold); }
+.visibility-switch-off { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
+.visibility-switch-off:hover { border-color: var(--gold-mid); color: var(--ink-soft); }
+.admin-expiry { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+
+.btn-xs { padding: 6px 14px; font-size: 0.68rem; }
+.admin-row-actions > * { vertical-align: middle; }
+
+/* A filtered list and a shrinking catalog look identical without this line —
+   and "Visible only" is the default, so something can be missing for a reason
+   the merchant never chose. */
+.admin-result-line {
+  display: flex; align-items: baseline; gap: 16px;
+  margin: -6px 0 14px; font-size: 0.82rem;
+}
+.admin-empty {
+  background: var(--paper); border: 1px dashed var(--line); border-radius: 6px;
+  padding: 44px 24px; text-align: center;
+}
+.admin-empty p { margin-bottom: 16px; }
+
+/* ---- Progressive disclosure inside the product form ----
+   Optional polish — notes, photos, colours — folded away so the required half
+   of the form is the whole first screen. Closed, each section still reports
+   what it holds: latent, not hidden. */
+.field-group { border: 1px solid var(--line); border-radius: 6px; margin: 14px 0; background: var(--paper); }
+.field-group-head {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; background: none; border: none; cursor: pointer;
+  font: inherit; text-align: left; color: var(--ink);
+}
+.field-group-head:hover { background: #faf5e9; }
+.field-group-chevron {
+  flex: none; color: var(--gold); font-size: 1.1rem; line-height: 1;
+  transition: transform 0.16s ease;
+}
+.field-group-open .field-group-chevron { transform: rotate(90deg); }
+.field-group-title { font-family: var(--serif); font-size: 1.05rem; }
+.field-group-summary {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; color: var(--muted);
+}
+.field-group-summary-media { display: flex; align-items: center; gap: 8px; }
+.field-group-thumb {
+  width: 26px; height: 26px; border-radius: 3px; overflow: hidden;
+  border: 1px solid var(--line); display: block;
+}
+.field-group-thumb .product-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.field-group-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); display: block; }
+.field-group-body { padding: 4px 18px 20px; border-top: 1px solid var(--line); }
+.field-group-body .art-editor { margin-top: 14px; }
+
+/* ---- One question instead of two checkboxes ----
+   is_box and is_bundle are separate booleans in the database, but to the
+   merchant they are one decision — and it decides which half of the form they
+   are about to read, so it is asked first, in words. */
+.kind-choice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.kind-option {
+  display: flex; flex-direction: column; gap: 4px; text-align: left;
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--paper); cursor: pointer; font: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.kind-option:hover { border-color: var(--gold-mid); }
+.kind-option-active { border-color: var(--gold); background: var(--gold-pale); }
+.kind-option-name { font-size: 0.95rem; color: var(--ink); }
+.kind-option-hint { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+
+/* ---- Product form: identity, the way back, and the way forward ---- */
+.admin-form-back { display: inline-block; background: none; border: none; cursor: pointer; padding: 0; }
+.admin-form-head { margin: 6px 0 24px; }
+.admin-form-eyebrow {
+  display: block; font-size: 0.7rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+}
+.admin-product-form .admin-form-head h1 { margin-bottom: 0; }
+/* Save follows the merchant down a long form instead of waiting at the bottom,
+   and says whether there is anything to save. */
+/* Spans the card edge to edge so it reads as the form's own footer rather than
+   a block that has come loose; the shadow says the content passes underneath. */
+.admin-form-actions-sticky {
+  position: sticky; bottom: 0; align-items: center;
+  background: var(--paper); border-top: 1px solid var(--line);
+  margin: 28px -24px 0; padding: 16px 24px;
+  box-shadow: 0 -10px 20px -12px rgba(27, 22, 17, 0.35);
+}
+.admin-dirty-note { font-size: 0.8rem; color: var(--muted); margin-left: auto; }
+.admin-dirty-note-on { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .kind-choice { grid-template-columns: 1fr; }
+  .admin-name-meta { white-space: normal; }
+  .field-group-summary { display: none; }
+}
+
+/* ---- Variant rows: the size lives in one place ----
+   A decant is entered as a volume with the unit shown inside the field, so the
+   number and the "5 ml" the customer reads can never be two separate answers. */
+.volume-input { position: relative; display: flex; align-items: center; }
+/* The number spinner would sit exactly where the unit does; the value is typed,
+   not stepped, so the spinner is the one that goes. */
+.volume-input .input { padding-right: 34px; appearance: textfield; -moz-appearance: textfield; }
+.volume-input .input::-webkit-outer-spin-button,
+.volume-input .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.volume-suffix {
+  position: absolute; right: 12px; color: var(--muted); font-size: 0.9rem;
+  pointer-events: none;
+}
+
+/* ---- What the customer will see ----
+   One honest preview of the shop's own layout, replacing a per-row echo of the
+   price just typed. Reads as a quotation from the storefront, not a form field. */
+.customer-preview {
+  margin-top: 18px; padding: 16px 18px;
+  background: var(--gold-pale); border-radius: 6px;
+  border-left: 3px solid var(--gold-mid);
+}
+.customer-preview-title {
+  display: block; font-size: 0.68rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+}
+.customer-preview-price { font-family: var(--serif); font-size: 1.25rem; color: var(--ink); }
+.customer-preview-alt { font-size: 0.9rem; color: var(--ink-soft); }
+.customer-preview-groups { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.customer-preview-groups > div { display: flex; gap: 10px; font-size: 0.85rem; }
+.customer-preview-groups dt { color: var(--muted); min-width: 92px; }
+.customer-preview-groups dd { color: var(--ink-soft); }
+.customer-preview-hidden { margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
+
+/* ---- Collection contents: fragrance and how many ----
+   The quantity was always in the data and always rendered on the storefront;
+   the form could only ever write 1. */
+.bundle-pick { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.bundle-pick .checkbox-row { margin: 4px 0; }
+/* The × sits tight against the number so it reads as a multiplier. With a gap
+   it drifted to the row's right edge and started to look like a close button —
+   the one reading it must never have, on a row that is already ticked. */
+.bundle-qty { display: flex; align-items: center; gap: 3px; color: var(--ink-soft); font-size: 0.95rem; }
+.bundle-qty .input { width: 68px; padding: 5px 8px; text-align: center; }
+.bundle-pick-on { background: var(--gold-pale); border-radius: 4px; padding: 0 8px; }
+
+/* The gift on the receipt, in the gold the cart already uses for it. */
+.summary-line-gift { color: var(--gold); letter-spacing: 0.04em; }
+html{scroll-behavior:smooth}.barber-site{font-family:'DM Sans',Arial,sans-serif;color:#f4f1e9;background:#121212;overflow:hidden}.barber-site *{box-sizing:border-box}.barber-site a{color:inherit;text-decoration:none}.barber-site button,.barber-site input,.barber-site select,.barber-site textarea{font:inherit}.barber-site :focus-visible{outline:3px solid #ed332b;outline-offset:4px}.topline{background:#c71920;color:#fff;display:flex;justify-content:space-between;padding:9px 4vw;font-size:11px;letter-spacing:.14em;font-weight:700}.barber-header{height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid #383838;background:#131313}.barber-site .brand{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:900;line-height:.8;font-size:29px}.brand img{width:66px;height:53px;object-fit:cover;border:1px solid #4a191a}.barber-header nav{display:flex;gap:clamp(20px,4vw,66px);font-size:12px;font-weight:700;letter-spacing:.13em}.barber-header nav a:hover,.barber-footer a:hover{color:#ed332b}.header-cta{background:#c71920;padding:17px 23px;font-size:12px;font-weight:700}.header-cta:hover,.booking-submit:hover{background:#e22730}.menu-toggle{display:none}.barber-hero{min-height:690px;display:grid;grid-template-columns:58px minmax(0,1fr) 38%;position:relative;background:radial-gradient(circle at 78% 45%,#333 0%,#171717 39%,#111 72%)}.hero-side{writing-mode:vertical-rl;transform:rotate(180deg);border-left:1px solid #393939;padding:35px 19px;color:#8b8b8b;font-size:10px;letter-spacing:.24em}.hero-main{z-index:2;padding:clamp(75px,9vw,130px) 0 45px 6vw}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.23em;color:#d8353b}.hero-main h1,.section-intro h2,.booking-heading h2,.statement p{font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;font-weight:900;letter-spacing:-.045em;line-height:.82;margin:26px 0;text-transform:uppercase}.hero-main h1{font-size:clamp(96px,11.5vw,205px);white-space:nowrap}.hero-main h1 span{color:#d01b22}.hero-bottom{display:flex;align-items:end;justify-content:space-between;max-width:610px}.hero-bottom p{line-height:1.5;color:#c0bcb6;font-size:15px}.circle-cta{width:76px;height:76px;border:1px solid #eee;border-radius:50%;display:grid;place-items:center;font-size:30px}.circle-cta:hover{background:#c71920}.hero-mark{display:flex;align-items:center;justify-content:center;padding:5vw;overflow:hidden;opacity:.94}.hero-mark img{width:100%;max-width:450px;box-shadow:16px 16px 0 #090909;transform:rotate(-5deg)}.ticker{background:#d01b22;white-space:nowrap;overflow:hidden;color:#fff;font:900 36px 'Barlow Condensed',Impact,sans-serif;padding:13px 0}.ticker span{display:block;min-width:max-content}.services-section{display:grid;grid-template-columns:40% 60%;padding:115px 5vw 130px;gap:4vw;background:#efede7;color:#171717}.section-intro h2,.booking-heading h2{font-size:clamp(76px,9vw,150px)}.section-intro h2 em,.booking-heading h2 em{font-style:normal;color:#c71920}.section-intro p{max-width:310px;line-height:1.6;color:#5d5a57}.service-list{border-top:2px solid #171717;align-self:center}.service-row{width:100%;background:none;border:0;border-bottom:1px solid #a8a29b;color:#171717;text-align:left;display:flex;align-items:center;gap:25px;padding:24px 4px;cursor:pointer}.service-row:hover{background:#d9d4cc;padding-left:18px}.service-number{font-size:12px;color:#c71920;font-weight:800}.service-copy{display:flex;flex-direction:column;gap:3px;flex:1}.service-copy strong{font:800 clamp(25px,3vw,43px) 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}.service-copy small{font-size:12px;color:#666}.service-arrow{font-size:25px}.statement{background:#c71920;min-height:600px;padding:80px 6vw 40px;display:flex;flex-direction:column;justify-content:space-between}.statement .eyebrow{color:#ffd9d6}.statement p{font-size:clamp(84px,12vw,195px);margin:20px 0}.statement em{font-style:normal;-webkit-text-stroke:2px #fff;color:transparent}.statement-foot{font-size:11px;letter-spacing:.2em}.booking-section{background:#171717;padding:110px 6vw 130px;display:grid;grid-template-columns:46% 54%;gap:3vw}.booking-heading h2{margin-top:35px}.booking-heading p{max-width:360px;color:#bab6b1;line-height:1.6}.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-content:center}.booking-form label{display:flex;flex-direction:column;gap:10px;text-transform:uppercase;font-size:11px;letter-spacing:.15em;font-weight:700}.booking-form .wide{grid-column:span 2}.booking-form input,.booking-form select,.booking-form textarea{min-width:0;width:100%;background:#252525;color:#fff;border:1px solid #555;border-radius:0;padding:17px 14px;color-scheme:dark}.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{border-color:#ed332b}.booking-submit{border:0;background:#c71920;color:white;text-align:left;padding:18px 22px;font-weight:800;letter-spacing:.1em;cursor:pointer}.booking-submit:disabled{opacity:.7;cursor:wait}.form-note{margin:0;align-self:center;color:#bbb;font-size:12px;line-height:1.5}.barber-footer{background:#0c0c0c;display:flex;align-items:center;gap:20px;padding:30px 5vw}.barber-footer img{width:80px}.barber-footer div{display:flex;flex-direction:column;gap:5px}.barber-footer strong{font:900 27px 'Barlow Condensed',Impact,sans-serif}.barber-footer span,.barber-footer a{font-size:11px;letter-spacing:.14em}.barber-footer a{margin-left:auto}
+@media(max-width:900px){.barber-hero{grid-template-columns:35px 1fr 33%;min-height:620px}.hero-main{padding-left:4vw}.hero-main h1{font-size:clamp(80px,12vw,125px)}.services-section,.booking-section{grid-template-columns:1fr}.section-intro h2,.booking-heading h2{font-size:100px}.service-list{margin-top:20px}.hero-mark{padding:2vw}.hero-mark img{min-width:210px}}
+@media(max-width:640px){.topline{font-size:9px}.topline span:last-child{display:none}.barber-header{height:70px;padding:0 5vw}.barber-site .brand{font-size:23px}.brand img{width:53px;height:43px}.menu-toggle{display:block;background:none;border:0;color:#fff;font-weight:800;font-size:12px;letter-spacing:.12em}.barber-header nav{display:none;position:absolute;top:97px;left:0;right:0;z-index:8;background:#161616;padding:25px 6vw;flex-direction:column;gap:26px;border-bottom:1px solid #555}.barber-header nav.open{display:flex}.header-cta{display:none}.barber-hero{min-height:720px;display:block;background:radial-gradient(circle at 70% 28%,#3b2021,#151515 55%)}.hero-side{display:none}.hero-main{padding:67px 6vw 25px;position:relative}.hero-main h1{font-size:clamp(72px,19vw,126px);margin-top:22px}.hero-mark{position:absolute;bottom:32px;right:-35px;width:54%;padding:0;opacity:.78}.hero-mark img{min-width:0;width:100%;box-shadow:7px 7px #090909}.hero-bottom{margin-top:27px;align-items:center}.hero-bottom p{font-size:13px;max-width:165px}.circle-cta{width:59px;height:59px;font-size:24px;margin-right:42%}.ticker{font-size:27px}.services-section{padding:80px 6vw 95px;gap:10px}.section-intro h2,.booking-heading h2{font-size:clamp(73px,18vw,110px)}.service-row{gap:15px;padding:20px 1px}.service-copy strong{font-size:29px}.service-copy small{font-size:11px}.statement{min-height:440px;padding:60px 6vw 30px}.statement p{font-size:clamp(64px,16vw,110px)}.booking-section{padding:75px 6vw 90px;gap:26px}.booking-form{grid-template-columns:1fr;gap:18px}.booking-form .wide{grid-column:span 1}.booking-submit{min-height:55px}.barber-footer{flex-wrap:wrap}.barber-footer img{width:64px}.barber-footer a{width:100%;margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.cuts-photo{grid-column:1/-1;margin:45px 0 0;position:relative}.cuts-photo img{width:100%;height:clamp(300px,42vw,640px);object-fit:cover;filter:grayscale(1) contrast(1.1)}.cuts-photo figcaption{position:absolute;left:18px;bottom:18px;background:#c71920;color:#fff;padding:9px 13px;font-size:10px;letter-spacing:.14em;font-weight:800}@media(max-width:640px){.cuts-photo{margin-top:20px}.cuts-photo img{height:340px}.cuts-photo figcaption{font-size:9px;right:18px}}
+/* La fotografía enviada incluye controles de la app; el marco muestra únicamente el cartel. */
+.cuts-photo{height:auto;min-height:620px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,390px);align-items:center;gap:5vw;background:#151515;padding:42px 5vw;overflow:hidden}.cuts-photo-copy{display:flex;flex-direction:column;gap:24px;color:#f4f1e9}.cuts-photo-copy strong{font:900 clamp(75px,10vw,150px)/.82 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.04em}.cuts-photo-copy>span:last-child{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#bbb}.cuts-poster-frame{position:relative;width:100%;aspect-ratio:352/535;overflow:hidden;border:1px solid #424242;box-shadow:18px 18px 0 #070707}.cuts-poster-frame img{position:absolute;top:-24.3%;left:0;width:100%;height:auto;max-width:none;filter:none;transform:none;object-fit:initial}@media(max-width:640px){.cuts-photo{min-height:0;grid-template-columns:1fr;gap:35px;padding:44px 6vw 55px}.cuts-photo-copy strong{font-size:86px}.cuts-poster-frame{max-width:390px;margin:auto}}
+/* Campaña original: escena ampliada sin la tipografía impresa, con texto web editable. */
+.barber-hero{display:block;min-height:720px;background-image:linear-gradient(90deg,rgba(8,8,8,0) 35%,rgba(8,8,8,.55) 59%,#090909 100%),url('/assets/portada-grano.webp');background-size:cover;background-position:center}.barber-hero .hero-side{position:absolute;left:0;top:0;bottom:0}.barber-hero .hero-main{margin-left:54%;padding:105px 5vw 65px 0;max-width:680px}.barber-hero .hero-main h1{font-size:clamp(78px,8vw,145px)}.barber-hero .hero-bottom{max-width:540px}.barber-site .brand img,.barber-footer>img{width:95px;height:50px;max-width:none;object-fit:none;object-position:95% 99%;border:0;box-shadow:none}.barber-site .brand{min-width:95px}.barber-footer>img{display:block}.admin-shell .admin-brand .mark-crop img,.admin-shell .admin-login-mark img{object-fit:none;object-position:95% 99%;width:95px;height:50px;max-width:none}
+@media(max-width:900px){.barber-hero .hero-main{margin-left:51%;padding-top:115px}.barber-hero .hero-main h1{font-size:clamp(66px,9vw,100px)}}
+@media(max-width:640px){.barber-hero{min-height:740px;background-image:linear-gradient(180deg,rgba(4,4,4,.07) 5%,rgba(4,4,4,.1) 40%,#090909 76%),url('/assets/portada-grano.webp');background-size:auto 100%;background-position:39% center}.barber-hero .hero-main{margin-left:0;max-width:none;padding:450px 6vw 42px}.barber-hero .hero-main h1{font-size:clamp(72px,17vw,110px);margin:13px 0}.barber-hero .hero-bottom{margin-top:10px}.barber-site .brand img{width:95px;height:50px}.circle-cta{margin-right:0}}
+/* El cartel limpio ya no incluye interfaz de mensajería: mostrarlo completo. */
+.cuts-poster-frame{aspect-ratio:375/586}.cuts-poster-frame img{position:static;top:auto;left:auto;width:100%;height:100%;object-fit:cover;transform:none}
+
+/* Fondo panorámico compuesto a partir del cartel de la barbería. */
+.barber-hero {
+  background: #151515 url('/assets/portada-grano.webp') left center / cover no-repeat;
+}
+@media (max-width: 640px) {
+  .barber-hero {
+    background: linear-gradient(180deg, transparent 310px, #151515 457px),
+      #151515 url('/assets/portada-grano.webp') left top / auto 460px no-repeat;
+  }
+}
