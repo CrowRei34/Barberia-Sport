@@ -170,7 +170,7 @@
 .barber-site .payment-options .pay-cashea { background: #fdfa3d; }
 .barber-site .payment-options .pay-movil { background: #202124; color: #fff; box-shadow: inset 0 0 0 1px #747474; }
 .pay-cashea img { width: 100px; }
-.pay-movil img { width: 120px; height: auto; }
+.pay-movil img { width: 1em; height: auto; }
 .barber-site .payment-options button[aria-expanded="true"] { outline: 2px solid white; outline-offset: 3px; }
 
 .services-section .cuts-photo {
@@ -360,7 +360,6 @@
     background: #1c1d20;
     box-shadow: inset 0 0 0 1px rgba(233, 230, 219, 0.26);
   }
-  .pay-movil img { width: clamp(64px, 19vw, 96px); }
   .pay-cashea img { width: clamp(62px, 18vw, 88px); }
   .pay-cashea .cashea-wip { font-size: .68rem; padding: .24em .42em; }
   .barber-hero .payment-panel { order: 5; }

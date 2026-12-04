@@ -58,7 +58,7 @@ function BarberSite() {
               onClick={() => setPaymentInfo(paymentInfo === method ? null : method)}>
               {method === 'Cashea'
                 ? <><img src="/assets/cashea.png" alt="" /><span className="cashea-wip">WIP</span></>
-                : <img src="/assets/bdv-letras-blancas.png" alt="" />}
+                : <><span>Pago Móvil</span><img src="/assets/bdv-simbolo.png" alt="" /></>}
             </button>
           ))}
         </div>
