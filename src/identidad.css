@@ -1,10 +1,11 @@
 .barber-site {
   --titular: 'Anton', Impact, sans-serif;
+  --etiqueta: 'Bebas Neue', sans-serif;
   --ficha: 'Space Mono', monospace;
   --papel: #e9e6db;
   --tinta: #151515;
   --rojo: #fc453b;
-  font-family: Arial, sans-serif;
+  font-family: var(--ficha);
 }
 .barber-header {
   position: relative;
@@ -507,23 +508,36 @@
   font-family: Anton, sans-serif;
   font-weight: 400;
 }
-.barber-site .hero-bottom a, .barber-site .payment-options button,
+.barber-site .hero-bottom a:first-child, .barber-site .payment-options button,
 .barber-site .booking-submit, .barber-site .transfer-info button {
-  font: 400 1.18rem/1.1 "Bebas Neue", sans-serif;
+  font: 400 1.18rem/1.1 var(--etiqueta);
   letter-spacing: .045em;
   text-transform: uppercase;
   border-radius: 0;
 }
-.barber-site .hero-bottom a { box-shadow: none; }
-.barber-hero .payment-options {
-  display: flex;
-  flex-flow: row wrap;
+.barber-site .hero-bottom a:first-child { box-shadow: none; }
+.barber-hero .payment-options, .barber-hero .hero-bottom {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, calc(50% - .3rem))), 1fr));
+  width: 100%;
+  max-width: none;
   gap: .6rem;
 }
-.barber-site .payment-options button {
-  width: auto;
-  flex: 1 1 max-content;
-  min-height: 48px;
+.barber-site .payment-options button, .barber-hero .hero-bottom a:first-child {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  min-height: 3rem;
+  padding: .5rem;
+}
+.barber-site :is(.service-action, .booking-form label, .menu-toggle, .barber-footer a, .statement div p) {
+  font-family: var(--etiqueta);
+  font-weight: 400;
+}
+.barber-site :is(.booking-form input, .booking-form select, .booking-form textarea, .service-copy small, .hero-details dd) {
+  font-family: var(--ficha);
 }
 @media (min-width: 761px) {
   .barber-hero {
@@ -540,9 +554,4 @@
       url('/assets/retrato-barbero-movil.webp') center 34% / cover no-repeat;
   }
   .barber-hero .hero-main { margin-top: -1rem; padding: 0 6vw 2rem; }
-  .barber-hero .hero-bottom a:first-child {
-    font: 400 1.2rem/1 "Bebas Neue", sans-serif;
-    letter-spacing: .05em;
-    box-shadow: none;
-  }
 }
