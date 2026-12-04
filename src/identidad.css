@@ -516,6 +516,7 @@
   border-radius: 0;
 }
 .barber-site .hero-bottom a:first-child { box-shadow: none; }
+.hero-actions { display: contents; }
 .barber-hero .payment-options, .barber-hero .hero-bottom {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, calc(50% - .3rem))), 1fr));
@@ -548,10 +549,31 @@
 }
 @media (max-width: 760px) {
   .barber-hero::before {
-    height: clamp(16rem, 89vw, 27rem);
+    height: clamp(16rem, 96vw, 37rem);
     background:
       linear-gradient(to bottom, transparent 68%, var(--tinta)),
-      url('/assets/retrato-barbero-movil.webp') center 34% / cover no-repeat;
+      url('/assets/retrato-barbero-movil.webp') center top / cover no-repeat;
   }
   .barber-hero .hero-main { margin-top: -1rem; padding: 0 6vw 2rem; }
+  .barber-hero .hero-actions {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: .4rem;
+    margin-top: 1rem;
+  }
+  .hero-actions .hero-bottom, .hero-actions .payment-options {
+    display: contents;
+  }
+  .barber-site .hero-actions :is(button, a:first-child) {
+    margin: 0;
+    padding-inline: .25rem;
+    gap: .25rem;
+    font-size: clamp(.9rem, 3.7vw, 1.18rem);
+  }
+  .hero-actions .pay-cashea img { width: clamp(3rem, 12vw, 5.5rem); }
+}
+@media (max-width: 335px) {
+  .barber-hero .hero-actions { grid-template-columns: 1fr; }
 }

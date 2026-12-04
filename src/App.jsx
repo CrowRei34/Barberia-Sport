@@ -51,6 +51,8 @@ function BarberSite() {
           <div><dt>Corte de cabello</dt><dd>$5</dd></div>
           <div><dt>Horario</dt><dd>8 AM — 8 PM</dd></div>
         </dl>
+        <div className="hero-actions">
+        <div className="hero-bottom"><a href="#reservar">Pedir cita</a></div>
         <div className="payment-options" role="group" aria-label="Formas de pago">
           {['Pago Móvil', 'Cashea'].map(method => (
             <button key={method} className={method === 'Cashea' ? 'pay-cashea' : 'pay-movil'} type="button" aria-label={method === "Cashea" ? "Cashea, en preparación" : "Pago Móvil, Banco de Venezuela"} aria-expanded={paymentInfo === method}
@@ -61,6 +63,7 @@ function BarberSite() {
                 : <><span>Pago Móvil</span><img src="/assets/bdv-simbolo.png" alt="" /></>}
             </button>
           ))}
+        </div>
         </div>
         {['Pago Móvil', 'Cashea'].map(method => {
           const open = paymentInfo === method;
@@ -74,7 +77,6 @@ function BarberSite() {
             </div>
           );
         })}
-        <div className="hero-bottom"><a href="#reservar">Pedir cita</a></div>
       </div></section>
       <section id="servicios" className="services-section" data-section="servicios"><div className="section-intro"><h2>CORTES<br/><em>Y BARBA</em></h2></div><div className="service-list">{services.map(s => <button key={s[0]} className="service-row" onClick={() => choose(s[1])}><span className="service-copy"><strong>{s[1]}</strong><small>{s[2]}</small></span><span className="service-action">Elegir</span></button>)}</div><figure className="cuts-photo"><div className="cuts-poster-frame"><img src="/assets/cartel-chicago-original.png" alt="Cartel original de Chicago Sport: corte de cabello, agenda abierta y horario de 8 a. m. a 8 p. m." loading="lazy"/></div></figure></section>
       <section id="nosotros" className="statement" data-section="nosotros">
