@@ -5,7 +5,9 @@ import { StoreProvider } from './store.jsx';
 import App from './App.jsx';
 import '@fontsource/anton/latin-400.css';
 import '@fontsource/bebas-neue/latin-400.css';
-import '@fontsource/space-mono/latin-400.css';
+import '@fontsource/roboto/latin-400.css';
+import '@fontsource/roboto/latin-500.css';
+import '@fontsource/roboto/latin-700.css';
 import './styles.css';
 import './identidad.css';
 
