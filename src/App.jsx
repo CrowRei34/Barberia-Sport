@@ -45,7 +45,7 @@ function BarberSite() {
   return <div className="barber-site">
     
     <header className="barber-header"><a className="brand" href="#inicio" aria-label="Chicago Sport, inicio"><img src="/assets/chicago-transparente.png" alt="Barbería Chicago Sport"/></a><button className="menu-toggle" aria-expanded={menuOpen} aria-label="Abrir menú" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'CERRAR ×' : 'MENÚ ☰'}</button><nav className={menuOpen ? 'open' : ''} aria-label="Principal"><a href="#servicios" onClick={() => setMenuOpen(false)}>SERVICIOS</a><a href="#nosotros" onClick={() => setMenuOpen(false)}>CONTACTO</a></nav></header>
-    <main><section className="barber-hero" id="inicio" data-section="inicio"><div className="hero-media" aria-hidden="true"><img className="hero-media-desktop" src="/assets/portada-rojo-continuo.webp" alt="" /><img className="hero-media-mobile" src="/assets/retrato-barbero-movil.webp" alt="" /></div><div className="hero-main">
+    <main><section className="barber-hero" id="inicio" data-section="inicio"><div className="hero-media" aria-hidden="true"><img className="hero-media-desktop" src="/assets/portada-chicago-final.webp" alt="" /><img className="hero-media-mobile" src="/assets/retrato-chicago-final.webp" alt="" /></div><div className="hero-main">
         <h1><span>BARBERÍA</span><br />CHICAGO</h1>
         <dl className="hero-details">
           <div><dt>Corte de cabello</dt><dd>$5</dd></div>
@@ -78,7 +78,7 @@ function BarberSite() {
           );
         })}
       </div></section>
-      <section id="servicios" className="services-section" data-section="servicios"><div className="section-intro"><h2>CORTES<br/><em>Y BARBA</em></h2></div><div className="service-list">{services.map(s => <button key={s[0]} className="service-row" onClick={() => choose(s[1])}><span className="service-copy"><strong>{s[1]}</strong><small>{s[2]}</small></span><span className="service-action">Elegir</span></button>)}</div><figure className="cuts-photo"><div className="cuts-poster-frame"><img src="/assets/cartel-chicago-original.png" alt="Cartel original de Chicago Sport: corte de cabello, agenda abierta y horario de 8 a. m. a 8 p. m." loading="lazy"/></div></figure></section>
+      <section id="servicios" className="services-section" data-section="servicios"><div className="section-intro"><h2>CORTES<br/><em>Y BARBA</em></h2></div><div className="service-list">{services.map(s => <button key={s[0]} className="service-row" onClick={() => choose(s[1])}><span className="service-copy"><strong>{s[1]}</strong><small>{s[2]}</small></span><span className="service-action">Elegir</span></button>)}</div><figure className="cuts-photo"><div className="cuts-poster-frame"><img src="/assets/cartel-chicago-tijeras.png" alt="Cartel original de Chicago Sport: corte de cabello, agenda abierta y horario de 8 a. m. a 8 p. m." loading="lazy"/></div></figure></section>
       <section id="nosotros" className="statement" data-section="nosotros">
         <h2>Contacto</h2>
         <div><p>Horario</p><strong>8 AM — 8 PM</strong></div>
