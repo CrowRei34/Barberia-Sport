@@ -558,17 +558,12 @@
 }
 @media (min-width: 761px) {
   .barber-hero {
-    background: radial-gradient(ellipse 27% 45% at 14% 24%, rgba(255,158,133,.42), rgba(220,89,70,.19) 38%, rgba(171,54,42,.06) 70%, transparent),
-      url('/assets/portada-rojo-continuo.webp') left center / cover no-repeat, var(--tinta);
-    background-blend-mode: soft-light, normal;
+    background-color: var(--tinta);
   }
 }
 @media (max-width: 760px) {
   .barber-hero::before {
     height: clamp(16rem, 96vw, 37rem);
-    background:
-      linear-gradient(to bottom, transparent 68%, var(--tinta)),
-      url('/assets/retrato-barbero-movil.webp') center top / cover no-repeat;
   }
   .barber-hero .hero-main { margin-top: -1rem; padding: 0 6vw 2rem; }
   .barber-hero .hero-actions {
