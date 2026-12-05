@@ -588,3 +588,169 @@
 @media (max-width: 335px) {
   .barber-hero .hero-actions { grid-template-columns: 1fr; }
 }
+
+/* ---- Mobile polish: Apple-inspired touch ergonomics ----
+   Additive only: it raises legibility and tap comfort without moving the
+   layout the sections above already tuned. */
+.barber-site { font-weight: 400; }
+.barber-site :is(h1, h2) { text-wrap: balance; }
+.barber-site :is(input, select, textarea) { font-size: 16px; }
+.barber-site .service-row { min-height: 56px; transition: background 0.15s ease; }
+.barber-site .service-row:active { background: var(--papel-2); }
+.barber-site .booking-submit,
+.barber-site .payment-options button,
+.barber-site .hero-bottom a:first-child { transition: transform 0.15s ease, background 0.2s ease; }
+.barber-site .booking-submit:active,
+.barber-site .payment-options button:active { transform: scale(0.98); }
+
+@media (hover: none) {
+  .barber-site .service-row:hover { background: none; padding-left: 2px; }
+  .barber-site .hero-bottom a:hover { color: inherit; }
+}
+
+@media (max-width: 760px) {
+  .barber-site .hero-main h1 { line-height: 0.9; }
+  .barber-site .booking-form { gap: 18px; }
+  .barber-site .form-note { min-height: 1.2em; }
+  .barber-site .barber-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* ---- Component polish: rounded, touch-friendly, Apple-leaning ---- */
+.barber-site :is(
+  .hero-bottom a:first-child,
+  .payment-options button,
+  .booking-submit,
+  .transfer-info button,
+  .menu-toggle,
+  .barber-footer a
+) { border-radius: 10px; }
+.barber-site .booking-form :is(input, select, textarea) { border-radius: 12px; }
+.barber-site ::selection { background: var(--rojo); color: #fff; }
+
+/* Anchor targets clear the sticky header. */
+.barber-site :is(#servicios, #nosotros, #reservar) { scroll-margin-top: 96px; }
+
+@media (max-width: 760px) {
+  .barber-site :is(#servicios, #nosotros, #reservar) { scroll-margin-top: 78px; }
+  /* Primary action spans the row; the two payment methods share the next. */
+  .barber-hero .hero-actions { grid-template-columns: 1fr 1fr; }
+  .barber-hero .hero-actions .hero-bottom a:first-child { grid-column: 1 / -1; }
+  .barber-header nav {
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ---- Hero facts: one display face, even stat row ---- */
+.barber-site .menu-toggle { min-height: 44px; }
+.barber-site .barber-header nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.barber-site .statement div a[href^="tel:"] { min-height: 44px; display: inline-flex; align-items: center; }
+.barber-site .barber-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+
+@media (max-width: 760px) {
+  /* Price and schedule were set in two different faces (Anton vs Roboto);
+     one face keeps the pair reading as a single stat row. */
+  .barber-site .barber-hero .hero-details dd,
+  .barber-site .barber-hero .hero-details > div:first-child dd {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.7rem, 7.4vw, 2.3rem);
+    letter-spacing: .04em;
+    line-height: 1;
+  }
+  .barber-site .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* ---- Type roles across the page ----
+   Bebas Neue carries labels and short values (hero facts, contact facts);
+   Roboto stays for body copy and form fields. This keeps the price/schedule
+   in the same voice as their "Corte de cabello" / "Horario" labels. */
+.barber-site .barber-hero .hero-details dd,
+.barber-site .barber-hero .hero-details > div:first-child dd,
+.barber-site .statement div :is(strong, a) {
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+/* ---- Hero background as a real <img> ----
+   The CSS background-image was being dropped by the cascade, leaving the hero
+   flat; an <img> layer renders reliably and keeps the photo behind the text. */
+.barber-hero { position: relative; overflow: hidden; }
+.hero-media { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-media-mobile { display: none; }
+.barber-hero .hero-main { position: relative; z-index: 1; }
+@media (max-width: 760px) {
+  .hero-media-desktop { display: none; }
+  .hero-media-mobile { display: block; }
+}
+
+/* ---- Form legibility: labels and notes were 11–12px ---- */
+.barber-site .booking-form label { font-size: 1rem; letter-spacing: .12em; }
+.barber-site .booking-heading p { font-size: 1rem; }
+.barber-site .form-note { font-size: .95rem; }
+.barber-site .booking-submit { font-size: 1rem; }
+
+/* ---- Contacto: etiquetas y valores con la misma familia y escala ---- */
+.statement div p {
+  font-family: var(--etiqueta);
+  font-size: .95rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .8;
+  margin: 0 0 6px;
+}
+.statement div :is(strong, a) {
+  font-family: var(--etiqueta);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+  letter-spacing: .04em;
+  line-height: 1.05;
+}
+.statement div a[href^="tel:"] { border-bottom: 0; }
+
+/* ---- Hero actions: one balanced grid, no dead space ----
+   The CTA spans the row; the two payment methods share the next. This removes
+   the empty column beside a lone 85px CTA on desktop and keeps mobile identical. */
+.barber-hero .hero-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .6rem;
+  width: 100%;
+  max-width: none;
+}
+.barber-hero .hero-actions .hero-bottom,
+.barber-hero .hero-actions .payment-options { display: contents; }
+.barber-hero .hero-actions .hero-bottom a:first-child { grid-column: 1 / -1; }
+
+/* ---- Hero facts: compact, content-sized columns ----
+   The 1fr/1.5fr split left ~184px between "Corte de cabello" and "Horario".
+   Content-sized columns with a fixed 2rem gap keep the pair together. */
+@media (min-width: 761px) {
+  .barber-hero .hero-details {
+    grid-template-columns: max-content max-content;
+    justify-content: start;
+    gap: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .barber-hero .hero-details > div:first-child {
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--linea);
+  }
+  .barber-hero .hero-details > div:last-child { padding-left: 1.5rem; }
+  /* Distribute the hero content across the available height instead of
+     leaving ~119px empty above and below a vertically centered block. */
+  .barber-hero {
+    min-height: auto;
+  }
+  .barber-hero .hero-main {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(1.5rem, 4vh, 2.5rem);
+    padding: clamp(2rem, 6vh, 4rem) clamp(1rem, 3vw, 4rem);
+  }
+  /* Let the flex gap own the rhythm; the base h1/details margins were doubling it. */
+  .barber-hero .hero-main > * { margin: 0; }
+}

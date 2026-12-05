@@ -45,7 +45,7 @@ function BarberSite() {
   return <div className="barber-site">
     
     <header className="barber-header"><a className="brand" href="#inicio" aria-label="Chicago Sport, inicio"><img src="/assets/chicago-transparente.png" alt="Barbería Chicago Sport"/></a><button className="menu-toggle" aria-expanded={menuOpen} aria-label="Abrir menú" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'CERRAR ×' : 'MENÚ ☰'}</button><nav className={menuOpen ? 'open' : ''} aria-label="Principal"><a href="#servicios" onClick={() => setMenuOpen(false)}>SERVICIOS</a><a href="#nosotros" onClick={() => setMenuOpen(false)}>CONTACTO</a></nav></header>
-    <main><section className="barber-hero" id="inicio" data-section="inicio"><div className="hero-main">
+    <main><section className="barber-hero" id="inicio" data-section="inicio"><div className="hero-media" aria-hidden="true"><img className="hero-media-desktop" src="/assets/portada-rojo-continuo.webp" alt="" /><img className="hero-media-mobile" src="/assets/retrato-barbero-movil.webp" alt="" /></div><div className="hero-main">
         <h1><span>BARBERÍA</span><br />CHICAGO</h1>
         <dl className="hero-details">
           <div><dt>Corte de cabello</dt><dd>$5</dd></div>
